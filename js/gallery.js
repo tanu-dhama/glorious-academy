@@ -1,6 +1,6 @@
 
-const GALLERY_API_URL = "http://localhost:5000/api/gallery";
-const GALLERY_IMAGE_BASE_URL = "http://localhost:5000";
+const GALLERY_API_URL = "https://glorious-academy.onrender.com/api/gallery";
+const GALLERY_IMAGE_BASE_URL = "https://glorious-academy.onrender.com";
 
 const galleryContainer = document.getElementById("gallery");
 const galleryFilters = document.getElementById("galleryFilters");

@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://glorious-academy.onrender.com/api";
 
 // Update current year
 document.querySelectorAll(".current-year").forEach(element => {
@@ -145,7 +145,7 @@ function initializeGallery() {
     let previewUrl = null;
 
     const token = localStorage.getItem("adminToken");
-    const galleryBaseUrl = "http://localhost:5000";
+    const galleryBaseUrl = "https://glorious-academy.onrender.com";
 
     function showGalleryMessage(message, type) {
         const element = document.getElementById("galleryMessage");
