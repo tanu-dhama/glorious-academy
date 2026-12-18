@@ -1,0 +1,14 @@
+
+node_modules/
+
+.env
+.env.*
+
+!.env.example
+
+glorious-academy.db
+glorious-academy.db-shm
+glorious-academy.db-wal
+
+uploads/*
+!uploads/.gitkeep

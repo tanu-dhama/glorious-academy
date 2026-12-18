@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Student Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">GA</div>
+        <div>
+            <h2>Glorious Academy</h2>
+            <span>ADMIN PORTAL</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-heading">MAIN MENU</p>
+        <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+        <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+        <a href="students.html" class="nav-link active">♙ Students</a>
+        <a href="teachers.html" class="nav-link">♧ Teachers</a>
+        <a href="parents.html" class="nav-link">♧ Parents</a>
+        <a href="admissions.html" class="nav-link">▤ Admissions</a>
+        <a href="classes.html" class="nav-link">▦ Classes</a>
+
+        <p class="nav-heading">SCHOOL MANAGEMENT</p>
+        <a href="attendance.html" class="nav-link">◷ Attendance</a>
+        <a href="exams.html" class="nav-link">▣ Exams & Results</a>
+        <a href="fees.html" class="nav-link">₹ Fees Management</a>
+        <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+        <a href="gallery.html" class="nav-link">▧ Gallery</a>
+        <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+        <p class="nav-heading">ACCOUNT</p>
+        <a href="#" class="nav-link">⚙ Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-btn">↪ Logout</button>
+    </div>
+
+</aside>
+
+    <main class="admin-main">
+
+        <header class="topbar">
+            <button type="button" id="menuToggle" class="menu-toggle">
+                ☰
+            </button>
+
+            <div>
+                <h2>Student Management</h2>
+                <p>Manage school student records</p>
+            </div>
+
+            <div class="admin-user">
+    <div class="user-avatar">A</div>
+    <div>
+        <strong id="adminName">Administrator</strong>
+        <span>Administrator</span>
+    </div>
+</div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Students</h1>
+                    <p>View, add and manage student records.</p>
+                </div>
+
+                <button type="button" class="primary-btn" id="addStudentButton">
+                    + Add New Student
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Students</span>
+                    <h2 id="studentTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Active Students</span>
+                    <h2 id="activeStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Inactive Students</span>
+                    <h2 id="inactiveStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-toolbar">
+                    <input
+                        type="search"
+                        id="studentSearch"
+                        placeholder="Search by name, admission no. or email..."
+                    >
+
+                    <select id="classFilter">
+                        <option value="">All Classes</option>
+                    </select>
+
+                    <button type="button" class="secondary-btn" id="refreshStudents">
+                        Refresh
+                    </button>
+                </div>
+
+                <p id="studentMessage" class="form-message"></p>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Admission No.</th>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Email</th>
+                                <th>Parent Name</th>
+                                <th>Parent Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="8">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Add / Edit Student Modal -->
+            <div class="admin-modal" id="studentModal">
+                <div class="admin-modal-content">
+
+                    <div class="modal-header">
+                        <h2 id="studentModalTitle">Add New Student</h2>
+                        <button type="button" id="closeStudentModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="studentForm">
+
+                        <input type="hidden" id="studentId">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="fullName">Student Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admissionNumber">Admission Number *</label>
+                                <input type="text" id="admissionNumber" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentEmail">Email Address *</label>
+                                <input type="email" id="studentEmail" required>
+                            </div>
+
+                            <div class="form-group" id="passwordGroup">
+                                <label for="studentPassword">Password *</label>
+                                <input type="password" id="studentPassword" minlength="8">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="date" id="dateOfBirth">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="classId">Class *</label>
+                                <select id="classId" required>
+                                    <option value="">Select Class</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="admissionDate">Admission Date</label>
+                                <input type="date" id="admissionDate">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentPhone">Phone</label>
+                                <input type="tel" id="studentPhone">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentStatus">Status</label>
+                                <select id="studentStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="studentAddress">Address</label>
+                                <textarea id="studentAddress" rows="3"></textarea>
+                            </div>
+
+                        </div>
+
+                        <p id="studentFormMessage" class="form-message"></p>
+
+                        <div class="modal-actions">
+                            <button type="button" class="secondary-btn" id="cancelStudentForm">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn" id="saveStudentButton">
+                                Save Student
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Parent Linking Modal -->
+            <div class="admin-modal" id="parentModal">
+                <div class="admin-modal-content">
+
+                    <div class="modal-header">
+                        <h2>Link Parent Account</h2>
+                        <button type="button" id="closeParentModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="parentForm">
+                        <input type="hidden" id="parentStudentId">
+
+                        <div class="form-group">
+                            <label for="parentUserId">Parent User ID *</label>
+                            <input
+                                type="number"
+                                id="parentUserId"
+                                min="1"
+                                required
+                                placeholder="Enter existing parent account ID"
+                            >
+                        </div>
+
+                        <p class="form-message" id="parentFormMessage"></p>
+
+                        <div class="modal-actions">
+                            <button type="button" class="secondary-btn" id="cancelParentForm">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Link Parent
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Parent Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">GA</div>
+        <div>
+            <h2>Glorious Academy</h2>
+            <span>ADMIN PORTAL</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-heading">MAIN MENU</p>
+        <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+        <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+        <a href="students.html" class="nav-link">♙ Students</a>
+        <a href="teachers.html" class="nav-link">♧ Teachers</a>
+        <a href="parents.html" class="nav-link">♧ Parents</a>
+        <a href="admissions.html" class="nav-link">▤ Admissions</a>
+        <a href="classes.html" class="nav-link">▦ Classes</a>
+
+        <p class="nav-heading">SCHOOL MANAGEMENT</p>
+        <a href="attendance.html" class="nav-link">◷ Attendance</a>
+        <a href="exams.html" class="nav-link">▣ Exams & Results</a>
+        <a href="fees.html" class="nav-link">₹ Fees Management</a>
+        <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+        <a href="gallery.html" class="nav-link">▧ Gallery</a>
+        <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+        <p class="nav-heading">ACCOUNT</p>
+        <a href="#" class="nav-link">⚙ Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-btn">↪ Logout</button>
+    </div>
+
+</aside>
+
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h2>Parent Management</h2>
+                <p>Manage parent accounts and student connections.</p>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar" id="adminAvatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Parents</h1>
+                    <p>Manage parent profiles and link them with students.</p>
+                </div>
+
+                <button type="button" class="primary-btn" id="addParentBtn">
+                    + Add Parent
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Parents</p>
+                    <h2 id="totalParentsCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Parents</p>
+                    <h2 id="activeParentsCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Linked Parents</p>
+                    <h2 id="linkedParentsCount">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-toolbar">
+                    <input
+                        type="search"
+                        id="parentSearch"
+                        placeholder="Search parents by name, email or phone..."
+                    >
+
+                    <button class="secondary-btn" id="refreshParentsBtn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <p id="parentsMessage"></p>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Parent ID</th>
+                                <th>Parent</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Account Status</th>
+                                <th>Created On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="parentsTableBody">
+                            <tr>
+                                <td colspan="7">Loading parents...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Parent Modal -->
+    <div class="admin-modal" id="parentModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Add New Parent</h2>
+                <button type="button" id="closeParentModal">&times;</button>
+            </div>
+
+            <form id="parentForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="parentFullName">Full Name *</label>
+                        <input type="text" id="parentFullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentEmail">Email Address *</label>
+                        <input type="email" id="parentEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentPassword">Password *</label>
+                        <input
+                            type="password"
+                            id="parentPassword"
+                            minlength="8"
+                            placeholder="Minimum 8 characters"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentPhone">Phone Number</label>
+                        <input type="tel" id="parentPhone">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelParentBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn" id="saveParentBtn">
+                        Save Parent
+                    </button>
+                </div>
+
+                <p id="parentFormMessage"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Link Parent With Student Modal -->
+    <div class="admin-modal" id="linkParentModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Link Parent With Student</h2>
+                <button type="button" id="closeLinkParentModal">&times;</button>
+            </div>
+
+            <form id="linkParentForm">
+
+                <div class="form-group">
+                    <label for="linkStudentSelect">Select Student *</label>
+                    <select id="linkStudentSelect" required>
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="selectedParentId">
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelLinkParentBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn" id="saveLinkParentBtn">
+                        Link Student
+                    </button>
+                </div>
+
+                <p id="linkParentMessage"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

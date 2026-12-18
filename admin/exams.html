@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Exams Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GA</div>
+            <div>
+                <h2>Glorious Academy</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+            <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+            <a href="students.html" class="nav-link">♙ Students</a>
+            <a href="teachers.html" class="nav-link">♧ Teachers</a>
+            <a href="parents.html" class="nav-link">♧ Parents</a>
+            <a href="admissions.html" class="nav-link">▤ Admissions</a>
+            <a href="classes.html" class="nav-link">▦ Classes</a>
+
+            <p class="nav-heading">SCHOOL MANAGEMENT</p>
+            <a href="attendance.html" class="nav-link">◷ Attendance</a>
+            <a href="exams.html" class="nav-link active">▣ Exams & Results</a>
+            <a href="fees.html" class="nav-link">₹ Fees Management</a>
+            <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+            <a href="gallery.html" class="nav-link">▧ Gallery</a>
+            <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+            <p class="nav-heading">ACCOUNT</p>
+            <a href="#" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-btn">↪ Logout</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h1>Exams Management</h1>
+                    <p>Manage examinations and student results</p>
+                </div>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+            
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-label">SCHOOL MANAGEMENT</span>
+                    <h2>Examination Management</h2>
+                    <p>Create examinations, assign classes and manage student performance and results.</p>
+                </div>
+                <div class="welcome-icon">📚</div>
+            </div>
+               <a href="results.html" class="primary-btn">
+                    Manage Results →
+                </a>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Exams</span>
+                    <h3 id="totalExams">0</h3>
+                    <span class="stat-icon blue">▣</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Classes</span>
+                    <h3 id="examTotalClasses">0</h3>
+                    <span class="stat-icon purple">▦</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Results Added</span>
+                    <h3 id="examResultsCount">0</h3>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+            </div>
+
+            <!-- EXAMINATION RECORDS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Examination Records</h2>
+                    <p>View, create, edit and manage school examinations.</p>
+                </div>
+
+                <button type="button" class="primary-btn" id="addExamBtn">
+                    + Create Exam
+                </button>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p>All examinations registered in the school.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshExamsBtn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <p id="examsMessage" class="dashboard-stats-message"></p>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Exam Name</th>
+                            <th>Class</th>
+                            <th>Exam Date</th>
+                            <th>Academic Session</th>
+                            <th>Results Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="examsTableBody">
+                        <tr>
+                            <td colspan="6">Loading examinations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div class="section-heading" style="margin-top: 30px;">
+                <div>
+                    <h2>Student Results</h2>
+                    <p>Manage student marks, grades and academic performance.</p>
+                </div>
+
+             
+            </div>
+
+            <div class="dashboard-note">
+                <strong>Examination Management</strong>
+                <p>
+                    <span class="status-dot"></span>
+                    Create examinations for classes and add student results after examinations.
+                </p>
+            </div>
+
+            <!-- CREATE / EDIT EXAM MODAL -->
+            <div class="modal-overlay" id="examModal">
+                <div class="modal-box">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2 id="examModalTitle">Create Examination</h2>
+                            <p>Enter examination details below.</p>
+                        </div>
+
+                        <button type="button" id="closeExamModal">✕</button>
+                    </div>
+
+                    <form id="examForm">
+                        <input type="hidden" id="examId">
+
+                        <div class="form-group">
+                            <label for="examName">Exam Name</label>
+                            <input type="text" id="examName"
+                                placeholder="e.g. First Term Examination" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examClass">Select Class</label>
+                            <select id="examClass" required>
+                                <option value="">Select Class</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examDate">Exam Date</label>
+                            <input type="date" id="examDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academicSession">Academic Session</label>
+                            <input type="text" id="academicSession"
+                                placeholder="e.g. 2026-2027">
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="cancel-btn"
+                                id="cancelExamBtn">Cancel</button>
+
+                            <button type="submit" class="primary-btn"
+                                id="saveExamBtn">Save Examination</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © <span class="current-year"></span> Glorious Academy | Administration Portal
+        </footer>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script src="js/exams.js"></script>
+
+</body>
+</html>

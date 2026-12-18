@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Attendance Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GA</div>
+            <div>
+                <h2>Glorious Academy</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-heading">MAIN MENU</div>
+            <a href="dashboard.html" class="nav-link">⌂ Dashboard</a>
+
+            <div class="nav-heading">ACADEMIC MANAGEMENT</div>
+            <a href="students.html" class="nav-link">♟ Students</a>
+            <a href="teachers.html" class="nav-link">♙ Teachers</a>
+            <a href="parents.html" class="nav-link">♧ Parents</a>
+            <a href="admissions.html" class="nav-link">▣ Admissions</a>
+            <a href="classes.html" class="nav-link">▦ Classes</a>
+
+            <div class="nav-heading">SCHOOL MANAGEMENT</div>
+            <a href="attendance.html" class="nav-link active">✓ Attendance</a>
+            <a href="exams.html" class="nav-link">▤ Exams & Results</a>
+            <a href="fees.html" class="nav-link">₹ Fees Management</a>
+            <a href="notices.html" class="nav-link">▧ Notices & Events</a>
+            <a href="gallery.html" class="nav-link">▣ Gallery</a>
+            <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+            <div class="nav-heading">ACCOUNT</div>
+            <a href="settings.html" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-btn">↪ Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+        <header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+            <h1>Attendance Management</h1>
+            <p>Manage daily student attendance</p>
+        </div>
+    </div>
+
+    <div class="admin-user">
+        <div class="user-avatar">A</div>
+        <div>
+            <strong id="adminName">Administrator</strong>
+            <span>Administrator</span>
+        </div>
+    </div>
+</header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Student Attendance</h2>
+                    <p>Mark and manage daily attendance class-wise.</p>
+                </div>
+            </div>
+
+            <!-- Attendance Filters -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>Mark Attendance</h3>
+                </div>
+
+                <div class="attendance-filters">
+                    <div class="form-group">
+                        <label for="attendanceClass">Select Class</label>
+                        <select id="attendanceClass">
+                            <option value="">Loading classes...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendanceDate">Attendance Date</label>
+                        <input type="date" id="attendanceDate">
+                    </div>
+
+                    <button type="button" class="primary-btn" id="loadAttendanceBtn">
+                        Load Students
+                    </button>
+                </div>
+
+                <div id="attendanceMessage" class="form-message"></div>
+            </div>
+
+            <!-- Attendance Summary -->
+            <div class="stats-grid attendance-stats">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Total Students</p>
+                        <h3 id="attendanceTotal">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Present</p>
+                        <h3 id="attendancePresent">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Absent</p>
+                        <h3 id="attendanceAbsent">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Not Marked</p>
+                        <h3 id="attendanceUnmarked">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="content-card">
+                <div class="card-header attendance-table-header">
+                    <div>
+                        <h3>Student Attendance List</h3>
+                        <p id="attendanceListInfo">Select a class and date to load students.</p>
+                    </div>
+
+                    <div class="attendance-actions">
+                        <button type="button" class="secondary-btn" id="markAllPresentBtn">
+                            Mark All Present
+                        </button>
+
+                        <button type="button" class="primary-btn" id="saveAttendanceBtn" disabled>
+                            Save Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Admission No.</th>
+                                <th>Student Name</th>
+                                <th>Attendance Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceTableBody">
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    Select a class and date to load students.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>© <span id="currentYear"></span> Glorious Academy. All rights reserved.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script src="js/attendance.js"></script>
+
+</body>
+</html>

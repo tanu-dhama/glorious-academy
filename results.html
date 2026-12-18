@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results & Academics | Glorious Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <span>📞 +91 98765 43210</span>
+            <span>✉ info@gloriousacademy.edu.in</span>
+            <span>Mon - Sat: 8:00 AM - 2:30 PM</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">G</span>
+                <span>
+                    Glorious Academy
+                    <small>INSPIRING YOUNG MINDS</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academics.html">Academics</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="activities.html">Activities</a>
+                <a href="faculty.html">Faculty</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="notice.html">Notices</a>
+                <a href="results.html" class="active">Results</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="admissions.html" class="btn btn-navy">Apply Now →</a>
+        </div>
+    </header>
+
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="activities.html">Activities</a>
+        <a href="faculty.html">Faculty</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="notice.html">Notices</a>
+        <a href="results.html">Results</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">ACADEMIC ACHIEVEMENTS</span>
+                    <h1>Celebrating Every <span>Achievement</span></h1>
+                    <p class="lead">
+                        Every result reflects dedication, hard work
+                        and the continuous effort of students and teachers.
+                        Explore academic performance and examination information.
+                    </p>
+                    <a href="#result-search" class="btn btn-navy">Check Results</a>
+                </div>
+
+                <div class="hero-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=85"
+                        alt="Student working on an examination">
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">LEARNING & PROGRESS</span>
+                    <h2>Academic Performance Matters</h2>
+                    <p class="lead">
+                        We believe that assessment is an important part
+                        of understanding student progress and identifying
+                        opportunities for improvement.
+                    </p>
+                </div>
+
+                <div class="grid3">
+                    <div class="card">
+                        <div class="icon">📊</div>
+                        <h3>Regular Assessment</h3>
+                        <p>Monitoring academic progress through assessments and examinations.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">🏆</div>
+                        <h3>Student Achievement</h3>
+                        <p>Recognizing effort, improvement and academic accomplishments.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">📈</div>
+                        <h3>Continuous Growth</h3>
+                        <p>Helping students understand their strengths and areas for improvement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT SEARCH -->
+        <section class="section" id="result-search">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">STUDENT RESULT PORTAL</span>
+                    <h2>Check Examination Results</h2>
+                    <p class="lead">
+                        Enter the required details to access a student's result.
+                    </p>
+                </div>
+
+                <div class="form">
+                    <form id="resultForm">
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="admissionNumber">Admission Number</label>
+                                <input
+                                    type="text"
+                                    id="admissionNumber"
+                                    name="admissionNumber"
+                                    placeholder="Enter admission number"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="resultClass">Class</label>
+                                <select id="resultClass" name="class" required>
+                                    <option value="">Select Class</option>
+                                    <option>Nursery</option>
+                                    <option>LKG</option>
+                                    <option>UKG</option>
+                                    <option>Class 1</option>
+                                    <option>Class 2</option>
+                                    <option>Class 3</option>
+                                    <option>Class 4</option>
+                                    <option>Class 5</option>
+                                    <option>Class 6</option>
+                                    <option>Class 7</option>
+                                    <option>Class 8</option>
+                                    <option>Class 9</option>
+                                    <option>Class 10</option>
+                                    <option>Class 11</option>
+                                    <option>Class 12</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="examType">Examination</label>
+                                <select id="examType" name="exam" required>
+                                    <option value="">Select Examination</option>
+                                    <option>Unit Test 1</option>
+                                    <option>Half Yearly</option>
+                                    <option>Unit Test 2</option>
+                                    <option>Annual Examination</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="academicSession">Academic Session</label>
+                                <select id="academicSession" name="session" required>
+                                    <option value="">Select Session</option>
+                                    <option>2026-2027</option>
+                                    <option>2025-2026</option>
+                                    <option>2024-2025</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-navy">
+                            Check Result →
+                        </button>
+
+                        <p id="resultMessage" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAMPLE RESULTS -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">ACADEMIC EXCELLENCE</span>
+                    <h2>Sample Student Achievements</h2>
+                    <p class="lead">
+                        Demonstration data showing how academic achievements
+                        may be presented on the website.
+                    </p>
+                </div>
+
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Examination</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Aarav Sharma</td>
+                                <td>10</td>
+                                <td>Annual</td>
+                                <td>95.2%</td>
+                                <td>A+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Priya Singh</td>
+                                <td>12</td>
+                                <td>Annual</td>
+                                <td>93.8%</td>
+                                <td>A+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Rohan Verma</td>
+                                <td>10</td>
+                                <td>Annual</td>
+                                <td>91.5%</td>
+                                <td>A+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Ananya Gupta</td>
+                                <td>12</td>
+                                <td>Annual</td>
+                                <td>89.6%</td>
+                                <td>A</td>
+                            </tr>
+
+                            <tr>
+                                <td>Rahul Kumar</td>
+                                <td>9</td>
+                                <td>Annual</td>
+                                <td>87.4%</td>
+                                <td>A</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT CARD INFORMATION -->
+        <section class="section">
+            <div class="container grid2">
+                <div>
+                    <span class="eyebrow">STUDENT REPORTS</span>
+                    <h2>Understand Your Academic Progress</h2>
+                    <p class="lead">
+                        A report card provides an overview of a student's
+                        academic performance across subjects.
+                    </p>
+
+                    <ul class="list">
+                        <li>✓ Subject-wise marks and grades</li>
+                        <li>✓ Total marks and percentage</li>
+                        <li>✓ Attendance information</li>
+                        <li>✓ Teacher remarks</li>
+                        <li>✓ Overall academic performance</li>
+                    </ul>
+                </div>
+
+                <div class="img-box">
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=85"
+                        alt="Students learning in a classroom">
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="cta">
+                    <span class="eyebrow">KEEP MOVING FORWARD</span>
+                    <h2>Every Step Is a Step Towards Success</h2>
+                    <p>
+                        Encourage curiosity, celebrate improvement
+                        and keep learning every day.
+                    </p>
+                    <a href="contact.html" class="btn btn-navy">Contact School →</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+
+            <div>
+                <h3>Glorious Academy</h3>
+                <p>
+                    Inspiring young minds through quality education,
+                    creativity and holistic development.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="academics.html">Academics</a>
+                <a href="admissions.html">Admissions</a>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="facilities.html">Facilities</a>
+                <a href="activities.html">Activities</a>
+                <a href="faculty.html">Faculty</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>📍 Main Road, Sector 12/22, Noida, Uttar Pradesh, India</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉ info@gloriousacademy.edu.in</p>
+            </div>
+
+        </div>
+
+        <div class="container copy">
+            <p>© 2026 Glorious Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

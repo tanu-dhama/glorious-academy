@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Glorious Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="container">
+            <span>📞 +91 98765 43210</span>
+            <span>✉ info@gloriousacademy.edu.in</span>
+            <span>Mon - Sat: 8:00 AM - 2:30 PM</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">G</span>
+                <span>
+                    Glorious Academy
+                    <small>INSPIRING YOUNG MINDS</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academics.html">Academics</a>
+                <a href="admissions.html">Admissions</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="activities.html">Activities</a>
+                <a href="faculty.html">Faculty</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="notice.html">Notices</a>
+                <a href="results.html">Results</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="admissions.html" class="btn btn-navy">Apply Now →</a>
+        </div>
+    </header>
+
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="activities.html">Activities</a>
+        <a href="faculty.html">Faculty</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="notice.html">Notices</a>
+        <a href="results.html">Results</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main>
+
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">MOMENTS THAT MATTER</span>
+                    <h1>Explore Our School <span>Gallery</span></h1>
+                    <p class="lead">
+                        A glimpse of learning, creativity, celebrations
+                        and memorable moments from school life.
+                    </p>
+                    <a href="#gallery" class="btn btn-navy">Explore Gallery</a>
+                </div>
+
+                <div class="hero-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=85"
+                        alt="Students in a classroom">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">CAPTURING MEMORIES</span>
+                    <h2>Life at Glorious Academy</h2>
+                    <p class="lead">
+                        Explore moments that represent learning,
+                        friendship, creativity and student development.
+                    </p>
+                </div>
+                <div class="gallery-filters" id="galleryFilters">
+    <button class="active" data-category="All">All</button>
+    <button data-category="Events">Events</button>
+    <button data-category="Activities">Activities</button>
+    <button data-category="Facilities">Facilities</button>
+    <button data-category="Campus">Campus</button>
+    <button data-category="Celebrations">Celebrations</button>
+    <button data-category="Other">Other</button>
+</div>
+
+                <div class="grid3" id="gallery">
+
+                    <p class="lead" id="galleryLoading">Loading gallery images...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid2">
+                    <div>
+                        <span class="eyebrow">MORE THAN PHOTOGRAPHS</span>
+                        <h2>Every Picture Tells a Story</h2>
+                        <p class="lead">
+                            From classroom activities to special events,
+                            every moment is part of a student's journey.
+                        </p>
+                        <p>
+                            This gallery currently contains sample images.
+                            In the completed website, authorized school
+                            administrators will be able to upload,
+                            organize and manage gallery photos.
+                        </p>
+                    </div>
+
+                    <div class="img-box">
+                        <img
+                            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=85"
+                            alt="Students learning together">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container">
+                <div class="cta">
+                    <span class="eyebrow">BE A PART OF OUR STORY</span>
+                    <h2>Start Your Journey with Glorious Academy</h2>
+                    <p>
+                        Discover an environment where students learn,
+                        grow and create lasting memories.
+                    </p>
+                    <a href="admissions.html" class="btn btn-navy">Apply for Admission →</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="gallery-lightbox" id="galleryLightbox">
+            <button type="button" id="closeGalleryLightbox">&times;</button>
+            <img id="lightboxImage" src="" alt="Gallery Preview">
+            <h3 id="lightboxTitle"></h3>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+
+            <div>
+                <h3>Glorious Academy</h3>
+                <p>
+                    Inspiring young minds through quality education,
+                    creativity and holistic development.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="academics.html">Academics</a>
+                <a href="admissions.html">Admissions</a>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="facilities.html">Facilities</a>
+                <a href="activities.html">Activities</a>
+                <a href="faculty.html">Faculty</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>📍 Main Road, Sector 12/22, Noida, Uttar Pradesh, India</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉ info@gloriousacademy.edu.in</p>
+            </div>
+
+        </div>
+
+        <div class="container copy">
+            <p>© 2026 Glorious Academy. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="js/gallery.js"></script>
+
+</body>
+</html>

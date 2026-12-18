@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Admissions | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GA</div>
+            <div>
+                <h2>Glorious Academy</h2>
+                <span>ADMIN PORTAL</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+            <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+            <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+            <a href="students.html" class="nav-link">♙ Students</a>
+            <a href="teachers.html" class="nav-link">♧ Teachers</a>
+            <a href="parents.html" class="nav-link">♧ Parents</a>
+            <a href="admissions.html" class="nav-link active">▤ Admissions</a>
+            <a href="classes.html" class="nav-link">▦ Classes</a>
+
+            <p class="nav-heading">SCHOOL MANAGEMENT</p>
+            <a href="attendance.html" class="nav-link">◷ Attendance</a>
+            <a href="exams.html" class="nav-link">▣ Exams & Results</a>
+            <a href="fees.html" class="nav-link">₹ Fees Management</a>
+            <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+            <a href="gallery.html" class="nav-link">▧ Gallery</a>
+            <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+            <p class="nav-heading">ACCOUNT</p>
+            <a href="#" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-btn">↪ Logout</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h1>Admissions</h1>
+                    <p>Review and manage student admission applications</p>
+                </div>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-label">ACADEMIC MANAGEMENT</span>
+                    <h2>Admission Management</h2>
+                    <p>View applications, review student details and manage admission decisions.</p>
+                </div>
+                <div class="welcome-icon">🎓</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Applications</span>
+                    <h3 id="admissionTotal">--</h3>
+                    <span class="stat-icon blue">▤</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Pending</span>
+                    <h3 id="admissionPending">--</h3>
+                    <span class="stat-icon gold">◷</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Approved</span>
+                    <h3 id="admissionApproved">--</h3>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Rejected</span>
+                    <h3 id="admissionRejected">--</h3>
+                    <span class="stat-icon pink">✕</span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Admission Applications</h2>
+                    <p>All submitted student admission applications.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshAdmissions">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="section-heading">
+                <input
+                    type="search"
+                    id="admissionSearch"
+                    placeholder="Search student, parent, phone or class..."
+                    style="width:100%;max-width:420px;padding:12px 15px;border:1px solid #dce3ee;border-radius:8px;"
+                >
+
+                <select id="admissionStatusFilter"
+                    style="padding:12px;border:1px solid #dce3ee;border-radius:8px;">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <p id="admissionsMessage" class="dashboard-stats-message"></p>
+
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Applying Class</th>
+                            <th>Parent Name</th>
+                            <th>Phone</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admissionsTableBody">
+                        <tr>
+                            <td colspan="8">Loading applications...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-note">
+                <strong>Admission Process</strong>
+                <p><span class="status-dot"></span> Review each application before approving or rejecting it.</p>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © <span class="current-year"></span> Glorious Academy | Administration Portal
+        </footer>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script src="js/admissions.js"></script>
+</body>
+</html>

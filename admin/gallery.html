@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Gallery Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">GA</div>
+        <div>
+            <h2>Glorious Academy</h2>
+            <span>ADMIN PORTAL</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-heading">MAIN MENU</p>
+        <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+        <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+        <a href="students.html" class="nav-link">♙ Students</a>
+        <a href="teachers.html" class="nav-link">♧ Teachers</a>
+        <a href="parents.html" class="nav-link">♧ Parents</a>
+        <a href="admissions.html" class="nav-link">▤ Admissions</a>
+        <a href="classes.html" class="nav-link">▦ Classes</a>
+
+        <p class="nav-heading">SCHOOL MANAGEMENT</p>
+        <a href="attendance.html" class="nav-link">◷ Attendance</a>
+        <a href="exams.html" class="nav-link">▣ Exams & Results</a>
+        <a href="fees.html" class="nav-link">₹ Fees Management</a>
+        <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+        <a href="gallery.html" class="nav-link">▧ Gallery</a>
+        <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+        <p class="nav-heading">ACCOUNT</p>
+        <a href="#" class="nav-link">⚙ Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-btn">↪ Logout</button>
+    </div>
+
+</aside>
+
+    <main class="admin-main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h1>Gallery Management</h1>
+                    <p>Manage school photos and memories.</p>
+                </div>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="gallery-welcome">
+                <div>
+                    <h2>School Gallery</h2>
+                    <p>Upload, organize and manage photographs of school events, activities and facilities.</p>
+                </div>
+                <button class="primary-btn gallery-add-btn" id="openUploadModal">
+                    + Upload New Image
+                </button>
+            </div>
+
+            <div class="gallery-stats">
+                <div class="gallery-stat-card">
+                    <span>Total Images</span>
+                    <strong id="totalGalleryImages">0</strong>
+                </div>
+                <div class="gallery-stat-card">
+                    <span>Categories</span>
+                    <strong id="totalGalleryCategories">0</strong>
+                </div>
+            </div>
+
+            <div class="gallery-toolbar">
+                <div>
+                    <h2>All Images</h2>
+                    <p>Images stored in your school gallery.</p>
+                </div>
+
+                <select id="galleryCategoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Events">Events</option>
+                    <option value="Activities">Activities</option>
+                    <option value="Facilities">Facilities</option>
+                    <option value="Campus">Campus</option>
+                    <option value="Celebrations">Celebrations</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div id="galleryMessage" class="gallery-message"></div>
+
+            <div id="galleryGrid" class="gallery-grid">
+                <div class="gallery-loading">Loading gallery images...</div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © <span class="current-year"></span> Glorious Academy | Administration Portal
+        </footer>
+    </main>
+
+    <!-- Upload / Edit Modal -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="gallery-modal-card">
+            <div class="modal-header">
+                <div>
+                    <h2 id="galleryModalTitle">Upload New Image</h2>
+                    <p>Add a photograph to your school gallery.</p>
+                </div>
+                <button type="button" class="modal-close" id="closeGalleryModal">&times;</button>
+            </div>
+
+            <form id="galleryForm">
+                <input type="hidden" id="galleryImageId">
+
+                <div class="form-group">
+                    <label for="galleryTitle">Image Title</label>
+                    <input type="text" id="galleryTitle" maxlength="150"
+                           placeholder="Enter image title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="galleryCategory">Category</label>
+                    <select id="galleryCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Events">Events</option>
+                        <option value="Activities">Activities</option>
+                        <option value="Facilities">Facilities</option>
+                        <option value="Campus">Campus</option>
+                        <option value="Celebrations">Celebrations</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="galleryImage">Choose Image</label>
+                    <input type="file" id="galleryImage" accept="image/png,image/jpeg,image/webp">
+                    <small class="file-help">JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                </div>
+
+                <div id="galleryPreview" class="gallery-preview">
+                    <img id="galleryPreviewImage" src="" alt="Image preview">
+                </div>
+
+                <p id="galleryFormMessage" class="message"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancelGalleryModal">Cancel</button>
+                    <button type="submit" class="primary-btn" id="saveGalleryButton">
+                        Upload Image
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

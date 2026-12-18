@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A2A5E">
+    <title>Class Management | Glorious Academy</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+</head>
+<body class="admin-body">
+
+    
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">GA</div>
+        <div>
+            <h2>Glorious Academy</h2>
+            <span>ADMIN PORTAL</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-heading">MAIN MENU</p>
+        <a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+
+        <p class="nav-heading">ACADEMIC MANAGEMENT</p>
+        <a href="students.html" class="nav-link">♙ Students</a>
+        <a href="teachers.html" class="nav-link">♧ Teachers</a>
+        <a href="parents.html" class="nav-link">♧ Parents</a>
+        <a href="admissions.html" class="nav-link">▤ Admissions</a>
+        <a href="classes.html" class="nav-link active">▦ Classes</a>
+
+        <p class="nav-heading">SCHOOL MANAGEMENT</p>
+        <a href="attendance.html" class="nav-link">◷ Attendance</a>
+        <a href="exams.html" class="nav-link">▣ Exams & Results</a>
+        <a href="fees.html" class="nav-link">₹ Fees Management</a>
+        <a href="notices.html" class="nav-link">▤ Notices & Events</a>
+        <a href="gallery.html" class="nav-link">▧ Gallery</a>
+        <a href="enquiries.html" class="nav-link">✉ Enquiries</a>
+
+        <p class="nav-heading">ACCOUNT</p>
+        <a href="#" class="nav-link">⚙ Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-btn">↪ Logout</button>
+    </div>
+
+</aside>
+
+
+    <main class="admin-main">
+
+        <header class="topbar">
+
+            <button type="button" id="menuToggle" class="menu-toggle">
+                ☰
+            </button>
+
+            <div>
+                <h2>Class Management</h2>
+                <p>Manage school classes and sections</p>
+            </div>
+
+            <div class="admin-user">
+                <div class="user-avatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="admin-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Classes</h1>
+                    <p>View, add and manage school classes.</p>
+                </div>
+
+                <button type="button" class="primary-btn" id="addClassBtn">
+                    + Add New Class
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Classes</span>
+                    <h2 id="totalClassesCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Students</span>
+                    <h2 id="classStudentsCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Assigned Teachers</span>
+                    <h2 id="assignedTeachersCount">0</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="search"
+                        id="classSearch"
+                        placeholder="Search by class, section or teacher..."
+                    >
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="refreshClassesBtn"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="classesMessage" class="form-message"></p>
+
+                <div class="table-responsive">
+
+                    <table class="admin-table">
+
+                        <tr>
+                            <th>#</th>
+                            <th>Class Name</th>
+                            <th>Section</th>
+                            <th>Class Teacher</th>
+                            <th>Total Students</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                        <tbody id="classesTableBody">
+                            <tr>
+                                <td colspan="7">Loading classes...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Add Class Modal -->
+            <div class="admin-modal" id="classModal">
+
+                <div class="admin-modal-content">
+
+                    <div class="modal-header">
+                        <h2 id="classModalTitle">Add New Class</h2>
+
+                        <button type="button" id="closeClassModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="classForm">
+                        <input type="hidden" id="editingClassId">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="className">Class Name *</label>
+
+                                <select id="className" required>
+                                    <option value="">Select Class</option>
+                                    <option value="Nursery">Nursery</option>
+                                    <option value="LKG">LKG</option>
+                                    <option value="UKG">UKG</option>
+                                    <option value="Class 1">Class 1</option>
+                                    <option value="Class 2">Class 2</option>
+                                    <option value="Class 3">Class 3</option>
+                                    <option value="Class 4">Class 4</option>
+                                    <option value="Class 5">Class 5</option>
+                                    <option value="Class 6">Class 6</option>
+                                    <option value="Class 7">Class 7</option>
+                                    <option value="Class 8">Class 8</option>
+                                    <option value="Class 9">Class 9</option>
+                                    <option value="Class 10">Class 10</option>
+                                    <option value="Class 11">Class 11</option>
+                                    <option value="Class 12">Class 12</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="classSection">Section *</label>
+
+                                <select id="classSection" required>
+                                    <option value="">Select Section</option>
+                                    <option value="A">Section A</option>
+                                    <option value="B">Section B</option>
+                                    <option value="C">Section C</option>
+                                    <option value="D">Section D</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="classTeacher">Class Teacher</label>
+
+                                <select id="classTeacher">
+                                    <option value="">No Teacher Assigned</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <p id="classFormMessage" class="form-message"></p>
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                class="secondary-btn"
+                                id="cancelClassBtn"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="primary-btn"
+                                id="saveClassBtn"
+                            >
+                                Save Class
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script src="js/classes.js"></script>
+
+</body>
+</html>
